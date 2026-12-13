@@ -1,5 +1,4 @@
-
-CREATE TABLE IF NOT EXISTS readings (
+CREATE TABLE IF NOT EXISTS SensorReadings (
 
     id INTEGER PRIMARY KEY AUTOINCREMENT,
 
@@ -7,9 +6,6 @@ CREATE TABLE IF NOT EXISTS readings (
 
     humidity REAL NOT NULL,
 
-    timestamp TEXT NOT NULL
+    recorded_at DATETIME NOT NULL
 
 );
-
-CREATE INDEX IF NOT EXISTS idx_readings_timestamp
-ON readings(timestamp);
