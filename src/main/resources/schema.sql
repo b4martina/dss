@@ -6,6 +6,6 @@ CREATE TABLE IF NOT EXISTS SensorReadings (
 
     humidity REAL NOT NULL,
 
-    recorded_at DATETIME NOT NULL
+    recorded_at TEXT NOT NULL
 
 );
