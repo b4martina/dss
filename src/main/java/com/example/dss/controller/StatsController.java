@@ -16,7 +16,7 @@ public class StatsController {
         this.readingService = readingService;
     }
 
-    // GET: Retrieve temperature and humidity statistics
+    // GET method to retrieve temperature and humidity statistics
     @GetMapping("/stats")
     public ResponseEntity<StatsResponse> getStatistics() {
 

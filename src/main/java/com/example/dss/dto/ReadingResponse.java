@@ -15,9 +15,7 @@ public class ReadingResponse {
 
 
     private Long id;
-
     private double temperature;
-
     private double humidity;
 
     @JsonProperty("recorded_at")

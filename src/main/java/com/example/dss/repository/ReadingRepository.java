@@ -14,21 +14,15 @@ import java.util.Optional;
 
 @Repository
 public class ReadingRepository {
-private final JdbcTemplate jdbcTemplate;
-
-
+    //we are using jdbc
+    private final JdbcTemplate jdbcTemplate;
     public ReadingRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
-
     private final RowMapper<Reading> readingRowMapper =
             new RowMapper<Reading>() {
-
-
                 @Override
                 public Reading mapRow(ResultSet rs, int rowNum) throws SQLException {
-
-
                     String recordedAt = rs.getString("recorded_at");
 
                     return new Reading(
@@ -84,7 +78,6 @@ private final JdbcTemplate jdbcTemplate;
 
             return results.stream().findFirst();
         }
-
         // Calculate temperature and humidity statistics
         public java.util.Map<String, Object> getStatistics() {
 
@@ -101,5 +94,4 @@ private final JdbcTemplate jdbcTemplate;
                         
                                 return jdbcTemplate.queryForMap(sql);
                             }
-
- }
+}

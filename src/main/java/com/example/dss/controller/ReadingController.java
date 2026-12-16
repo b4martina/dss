@@ -19,7 +19,8 @@ public class ReadingController {
         this.readingService = readingService;
     }
 
-    // POST: Receive and save sensor measurements
+    // POST method to receive and save sensor measurements
+    //sent by esp32
     @PostMapping
     public ResponseEntity<ReadingResponse> saveReading(
             @RequestBody ReadingRequest request) {
@@ -32,7 +33,7 @@ public class ReadingController {
                 .body(response);
     }
 
-    // GET: Retrieve all historical readings
+    // GET method to display all available records
     @GetMapping
     public ResponseEntity<List<ReadingResponse>> getAllReadings() {
 
@@ -41,7 +42,7 @@ public class ReadingController {
         );
     }
 
-    // GET: Retrieve the latest reading
+    // GET method to retrieve the latest reading
     @GetMapping("/latest")
     public ResponseEntity<ReadingResponse> getLatestReading() {
 
